@@ -1,85 +1,40 @@
-function register() {
-    let user = document.getElementById("username").value;
-    let pass = document.getElementById("password").value;
+// Wait for the DOM to fully load
+document.addEventListener('DOMContentLoaded', () => {
+    console.log("Business Health System Initialized...");
 
-    localStorage.setItem("user", JSON.stringify({user, pass}));
-    alert("Registered Successfully");
-}
-
-function login() {
-    let user = document.getElementById("username").value;
-    let pass = document.getElementById("password").value;
-
-    let stored = JSON.parse(localStorage.getItem("user"));
-
-    if (stored && stored.user === user && stored.pass === pass) {
-        window.location.href = "stage.html";
-    } else {
-        alert("Invalid Credentials");
+    // 1. Handle File Uploads (for upload.html)
+    const uploadForm = document.getElementById('uploadForm');
+    if (uploadForm) {
+        uploadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fileInput = document.getElementById('businessData');
+            if (fileInput.files.length > 0) {
+                alert(`Processing ${fileInput.files[0].name}... AI is analyzing your data.`);
+                // Here you would typically send the file to a server
+            } else {
+                alert("Please select a file first!");
+            }
+        });
     }
-}
 
-function saveStage() {
-    let stage = document.getElementById("stage").value;
-    localStorage.setItem("stage", stage);
-    window.location.href = "about.html";
-}
-
-function saveProfile() {
-    let profile = {
-        businessName: document.getElementById("businessName").value,
-        ownerName: document.getElementById("ownerName").value,
-        businessType: document.getElementById("businessType").value,
-        location: document.getElementById("location").value
-    };
-
-    localStorage.setItem("profile", JSON.stringify(profile));
-    window.location.href = "dashboard.html";
-}
-
-function goUpload(){ window.location.href="upload.html"; }
-function goCheck(){ window.location.href="checkstatus.html"; }
-function goAI(){ window.location.href="ai.html"; }
-function goDashboard(){ window.location.href="dashboard.html"; }
-function logout(){ window.location.href="index.html"; }
-
-function saveFinance(){
-    let data = {
-        type: document.getElementById("financeType").value,
-        amount: document.getElementById("amount").value,
-        date: document.getElementById("date").value
-    };
-
-    let finance = JSON.parse(localStorage.getItem("finance")) || [];
-    finance.push(data);
-    localStorage.setItem("finance", JSON.stringify(finance));
-    alert("Finance Saved");
-}
-
-function saveProduct(){
-    let product = {
-        name: document.getElementById("productName").value,
-        quantity: document.getElementById("quantity").value
-    };
-
-    let products = JSON.parse(localStorage.getItem("products")) || [];
-    products.push(product);
-    localStorage.setItem("products", JSON.stringify(products));
-    alert("Product Saved");
-}
-
-function showFinance(){
-    let finance = JSON.parse(localStorage.getItem("finance")) || [];
-    document.getElementById("financeResult").innerHTML = JSON.stringify(finance, null, 2);
-}
-
-function showProduct(){
-    let products = JSON.parse(localStorage.getItem("products")) || [];
-    document.getElementById("productResult").innerHTML = JSON.stringify(products, null, 2);
-}
-
-function askAI(){
-    let input = document.getElementById("aiInput").value;
-    document.getElementById("aiResponse").innerHTML = 
-        "AI Suggestion: Focus on reducing burn rate and increasing revenue.";
-}
+    // 2. Simple AI "Chat" Simulation (for ai.html)
+    const aiBtn = document.querySelector('.btn');
+    const aiOutput = document.getElementById('ai-output');
+    
+    if (aiBtn && aiOutput) {
+        aiBtn.addEventListener('click', () => {
+            aiOutput.innerHTML = "<p style='color: var(--primary);'><strong>AI is thinking...</strong></p>";
+            
+            setTimeout(() => {
+                aiOutput.innerHTML = `
+                    <p><strong>Analysis Complete:</strong></p>
+                    <ul>
+                        <li>Revenue trend is up by 12%</li>
+                        <li>High risk detected in "Operational Costs"</li>
+                        <li>Recommendation: Optimize supply chain logistics.</li>
+                    </ul>
+                `;
+            }, 1500);
+        });
+    }
+});

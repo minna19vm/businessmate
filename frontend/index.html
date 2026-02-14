@@ -1,22 +1,31 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Business Health - Login</title>
     <link rel="stylesheet" href="style.css">
+    <title>BizHealth | Elite Management</title>
 </head>
-<body class="center">
+<body>
+    <nav style="position: absolute; width: 100%; display: flex; justify-content: space-between; padding: 40px 8%; z-index: 10;">
+        <div style="font-size: 1.8rem; font-weight: 900; color: var(--primary);">TERAPIA.BIZ</div>
+        <div style="display: flex; gap: 40px; align-items: center;">
+            <a href="about.html" style="color: white; text-decoration: none;">Our Vision</a>
+            <a href="dashboard.html" style="color: white; text-decoration: none;">Dashboard</a>
+            <a href="login.html" class="btn-terapia" style="padding: 12px 30px;">Let's Connect</a>
+        </div>
+    </nav>
 
-    <div class="card">
-        <h2>Business Health System</h2>
-
-        <input type="text" id="username" placeholder="Username">
-        <input type="password" id="password" placeholder="Password">
-
-        <button onclick="login()">Login</button>
-        <button onclick="register()">Register</button>
-    </div>
-
-<script src="script.js"></script>
+    <header class="hero-section">
+        <div class="content-box">
+            <h4 style="color: var(--primary); letter-spacing: 5px; margin-bottom: 20px;">AI-POWERED VITALITY</h4>
+            <h1>Innovative Solutions <br> for Business <span style="color: var(--primary);">Health.</span></h1>
+            <p style="font-size: 1.25rem; opacity: 0.8; margin-bottom: 40px;">
+                We don't just track data; we nurture your enterprise's potential using the world's most advanced analytical living ambience.
+            </p>
+            <div style="display: flex; gap: 20px;">
+                <a href="upload.html" class="btn-terapia">Start Analysis</a>
+                <a href="stage.html" class="btn-terapia" style="background: transparent;">Our Stages</a>
+            </div>
+        </div>
+    </header>
 </body>
 </html>
-

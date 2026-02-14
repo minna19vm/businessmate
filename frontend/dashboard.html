@@ -1,24 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Dashboard</title>
     <link rel="stylesheet" href="style.css">
+    <title>Dashboard | Business Health</title>
 </head>
 <body>
-    <div class="card">
-    <h2>Dashboard</h2>
-    <div id="profileData"></div>
-</div>
+    <nav>
+        <div style="color: white; font-weight: bold;">BIZ-HEALTH</div>
+        <div>
+            <a href="dashboard.html">Home</a>
+            <a href="upload.html">Upload Data</a>
+            <a href="ai.html">AI Insights</a>
+            <a href="checkstatus.html">Status</a>
+        </div>
+    </nav>
 
-<div>
-    <button onclick="goUpload()">Upload Data</button>
-    <button onclick="goCheck()">Check Status</button>
-    <button onclick="goAI()">AI</button>
-    <button onclick="logout()">Logout</button>
-</div>
-
-
-
-<script src="script.js"></script>
+    <div class="container">
+        <h1>Welcome Back, Analyst</h1>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+            <div class="card">
+                <h4>Overall Health</h4>
+                <h2 style="color: var(--accent);">88%</h2>
+            </div>
+            <div class="card">
+                <h4>Active Projects</h4>
+                <h2>12</h2>
+            </div>
+            <div class="card">
+                <h4>Pending Issues</h4>
+                <h2 style="color: #ef4444;">3</h2>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

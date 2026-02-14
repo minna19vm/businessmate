@@ -1,37 +1,43 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Upload Data</title>
     <link rel="stylesheet" href="style.css">
+    <title>Upload Data | Premium</title>
 </head>
-<body class="center">
+<body>
+    <nav>
+        <div style="color: var(--neon-blue); font-weight: bold; font-size: 1.2rem;">BIZ-HEALTH</div>
+        <div>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="ai.html">AI Analysis</a>
+            <a href="checkstatus.html">Status</a>
+        </div>
+    </nav>
 
-<div class="card">
-    <h2>Upload Finance</h2>
-
-    <select id="financeType">
-        <option value="expense">Expense</option>
-        <option value="revenue">Revenue</option>
-    </select>
-
-    <input type="number" id="amount" placeholder="Amount">
-    <input type="date" id="date">
-
-    <button onclick="saveFinance()">Save Finance</button>
-
-    <hr>
-
-    <h2>Upload Product</h2>
-
-    <input type="text" id="productName" placeholder="Product Name">
-    <input type="number" id="quantity" placeholder="Quantity">
-
-    <button onclick="saveProduct()">Save Product</button>
-
-    <br><br>
-    <button onclick="goDashboard()">Back</button>
-</div>
-
-<script src="script.js"></script>
+    <div class="container" style="max-width: 700px;">
+        <div class="card" style="text-align: center; border: 2px dashed var(--border);">
+            <div style="font-size: 4rem; margin-bottom: 20px; opacity: 0.5;">📁</div>
+            <h1 style="margin-bottom: 10px;">Data Ingestion Portal</h1>
+            <p style="color: var(--text-dim); margin-bottom: 30px;">
+                Upload your business CSV or JSON files. Our AI will automatically map your revenue, expenses, and growth metrics.
+            </p>
+            
+            <form id="uploadForm">
+                <input type="file" id="businessData" style="display: none;">
+                <button type="button" class="btn" style="width: 100%; margin-bottom: 15px;" onclick="document.getElementById('businessData').click()">
+                    Select Business File
+                </button>
+                <select style="background: var(--bg-dark); color: white; border: 1px solid var(--border);">
+                    <option>Quarterly Financials</option>
+                    <option>Employee Performance</option>
+                    <option>Customer Retention Data</option>
+                </select>
+                <button type="submit" class="btn" style="width: 100%; background: transparent; border: 1px solid var(--neon-blue); color: var(--neon-blue);">
+                    Initialize AI Audit
+                </button>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
 </body>
 </html>

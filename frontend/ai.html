@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>AI Assistant</title>
     <link rel="stylesheet" href="style.css">
+    <title>AI Insights | Full Screen</title>
 </head>
-<body class="center">
-
-<div class="card">
-    <h2>AI Assistant</h2>
-
-    <input type="text" id="aiInput" placeholder="Ask about your business">
-    <button onclick="askAI()">Search</button>
-
-    <div id="aiResponse"></div>
-
-    <br>
-    <button onclick="goDashboard()">Back</button>
-</div>
-
-<script src="script.js"></script>
+<body>
+    <main class="full-page-section" style="background: radial-gradient(circle at center, #1e293b 0%, #05070a 100%);">
+        <h1 style="font-size: 3.5rem;">The AI Mind</h1>
+        <div style="width: 100%; max-width: 1000px; background: var(--glass); border: 1px solid var(--card-border); border-radius: 40px; padding: 50px; backdrop-filter: blur(20px);">
+            <div id="ai-output" style="min-height: 200px; font-size: 1.8rem; color: var(--accent); margin-bottom: 40px;">
+                "Ask me anything about your business vitality..."
+            </div>
+            
+            <div style="display: flex; gap: 20px;">
+                <input type="text" placeholder="Type a command..." style="flex: 1; padding: 25px; border-radius: 20px; background: rgba(0,0,0,0.5); border: 1px solid var(--card-border); color: white; font-size: 1.2rem;">
+                <button class="premium-btn">Analyze</button>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
 </body>
 </html>
