@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Data</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="center">
+
+<div class="card">
+    <h2>Upload Finance</h2>
+
+    <select id="financeType">
+        <option value="expense">Expense</option>
+        <option value="revenue">Revenue</option>
+    </select>
+
+    <input type="number" id="amount" placeholder="Amount">
+    <input type="date" id="date">
+
+    <button onclick="saveFinance()">Save Finance</button>
+
+    <hr>
+
+    <h2>Upload Product</h2>
+
+    <input type="text" id="productName" placeholder="Product Name">
+    <input type="number" id="quantity" placeholder="Quantity">
+
+    <button onclick="saveProduct()">Save Product</button>
+
+    <br><br>
+    <button onclick="goDashboard()">Back</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
